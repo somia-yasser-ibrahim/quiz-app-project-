@@ -1,0 +1,59 @@
+#include <iostream>
+using namespace std;
+class quistion {
+private:
+	string text;
+	string option[4];
+	char correctoption;
+public:
+	quistion(string t, string o1, string o2, string o3, string o4, char correct) {
+		text = t;
+		option[0] = o1;
+		option[1] = o2;
+		option[2] = o3;
+		option[3] = o4;
+		correctoption = correct;
+	}
+	bool ask() {
+		cout << text << endl;
+		for (int i = 0;i < 4;i++) {
+			cout << option[i] << endl;
+		}
+		cout << "enter your answer (a/b/c/d):\n";
+		char useranswer;
+		cin >> useranswer;
+		if (tolower(useranswer) == correctoption) {
+			cout << "correct \n";
+			return true;
+		}
+		else {
+			cout << "wrong the correct answer was : " << correctoption << endl;
+			return false;
+		}
+}
+};
+int main() {
+	const int numofquistion = 4;
+	quistion quiz[numofquistion] = {
+		quistion("which of the following is a correct way to declare an integer variable in c++ ?",
+			"a) int x ;","b) integer x ;","c)num x ;","d) x; int ",'a') ,
+
+		quistion("what is the output of : cout<< 5 + 2 * 3 " , "a) 21" , "b) 11" , "c) 17","d) 15" , 'b'),
+
+		quistion("choose the correct answer :","a) int x ;","b) int x :","c) integer x ;","d) string ;",'a') ,
+
+	   quistion("choose the correct answer :","a) int x :","b) int x ;","c) integer x ;","d) string ;",'b') ,
+
+
+	};
+	int score = 0;
+	for (int i = 0;i < 4;i++) {
+		if (quiz[i].ask()) {
+			score++;
+		}
+		cout << "-------------------- \n";
+
+	}
+	cout << "quiz over : your scored " << score << " out of " << numofquistion << " . \n";
+	return 0;
+}
